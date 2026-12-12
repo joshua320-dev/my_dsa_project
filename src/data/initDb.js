@@ -20,6 +20,14 @@ async function initDb() {
       eventId INTEGER
     );
   `);
+await db.exec(`
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY,
+  email TEXT UNIQUE,
+  password TEXT,
+  role TEXT
+);
+`);
 
   console.log("Database initialized");
 }
