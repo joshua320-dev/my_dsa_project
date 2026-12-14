@@ -4,7 +4,7 @@
   "scripts": {
     "demo": "node src/demo.js",
     "benchmark": "node src/benchmark.js",
-    "test": "jest",
+    "test": "npx jest",
     "start": "node src/server.js"
   },
   "devDependencies": {
