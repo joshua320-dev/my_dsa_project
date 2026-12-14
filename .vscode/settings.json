@@ -1,3 +1,4 @@
+
 {
-    "git.ignoreLimitWarning": true
+  "typescript.tsserver.experimental.enableProjectDiagnostics": false
 }

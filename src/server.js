@@ -1,21 +1,36 @@
 const express = require("express");
 const path = require("path");
 
-const app = express();
+const helmet = require("helmet");
+const { rateLimit } =
+require(
+  "express-rate-limit"
+);
 
 const eventRoutes = require("./routes/events");
 const bookingRoutes = require("./routes/bookings");
+const authRoutes = require("./routes/auth");
 
-const authRoutes =
-  require("./routes/auth");
+const authenticate = require("./middleware/auth");
+const authorize = require("./middleware/roles");
 
-  const authenticate =
-  require("./middleware/auth");
+const app = express();
 
-  const authorize =
-  require("./middleware/roles");
+/*
+  SECURITY
+*/
+app.use(helmet());
 
+app.use(
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100,
+  })
+);
 
+/*
+  MIDDLEWARE
+*/
 app.use(express.json());
 
 app.use(
@@ -24,70 +39,76 @@ app.use(
   )
 );
 
+/*
+  ROUTES
+*/
 app.use("/events", eventRoutes);
-
 app.use("/bookings", bookingRoutes);
+app.use("/auth", authRoutes);
 
-app.use(
-  "/auth",
-  authRoutes
-);
-
+/*
+  HEALTH CHECK
+*/
 app.get("/health", (req, res) => {
   res.json({
     status: "healthy",
   });
 });
 
+/*
+  PROFILE
+*/
 app.get(
   "/profile",
   authenticate,
   (req, res) => {
-
     res.json({
-      user: req.user
+      user: req.user,
     });
-
   }
 );
 
+/*
+  ORGANIZER ONLY
+*/
 app.get(
   "/organizer",
   authenticate,
-  authorize(
-    "ORGANIZER"
-  ),
+  authorize("ORGANIZER"),
   (req, res) => {
-
     res.json({
       message:
-        "Welcome organizer"
+        "Welcome organizer",
     });
-
   }
 );
 
+/*
+  MY BOOKINGS
+*/
 app.get(
   "/my-bookings",
   authenticate,
   (req, res) => {
-
     res.json([
       {
         bookingId: 1,
-        event:
-          "Tech Conference"
-      }
+        event: "Tech Conference",
+      },
     ]);
-
   }
 );
 
+/*
+  SERVER
+*/
 const PORT = 3000;
 
 if (require.main === module) {
   app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    console.log(
+      `Server running on port ${PORT}`
+    );
   });
 }
 
