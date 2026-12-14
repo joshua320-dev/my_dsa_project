@@ -42,9 +42,20 @@ class BookingService {
       );
     }
 
-    booking.status = "CANCELLED";
 
-    return booking;
+if (
+  booking.status ===
+  "CANCELLED"
+) {
+  throw new Error(
+    "Already cancelled"
+  );
+}
+
+booking.status = "CANCELLED";
+
+return booking;
+
   }
 
   async getBookings() {

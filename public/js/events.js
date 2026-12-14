@@ -6,6 +6,9 @@ const container =
 const search =
   document.getElementById("search");
 
+const sortBtn =
+  document.getElementById("sortBtn");
+
 function renderEvents(eventsToRender) {
 
   container.innerHTML = "";
@@ -31,7 +34,30 @@ function renderEvents(eventsToRender) {
         tierElement.textContent =
           `${tier.name} - SOLD OUT`;
 
-        card.appendChild(tierElement);
+        const waitlistBtn =
+          document.createElement(
+            "button"
+          );
+
+        waitlistBtn.textContent =
+          "Join Waitlist";
+
+        waitlistBtn.addEventListener(
+          "click",
+          () => {
+            alert(
+              "Added to waitlist"
+            );
+          }
+        );
+
+        card.appendChild(
+          tierElement
+        );
+
+        card.appendChild(
+          waitlistBtn
+        );
 
       } else {
 
@@ -39,7 +65,9 @@ function renderEvents(eventsToRender) {
           `${tier.name} - ₦${tier.price}`;
 
         const buyButton =
-          document.createElement("button");
+          document.createElement(
+            "button"
+          );
 
         buyButton.textContent =
           `Buy ${tier.name}`;
@@ -52,8 +80,14 @@ function renderEvents(eventsToRender) {
           }
         );
 
-        card.appendChild(tierElement);
-        card.appendChild(buyButton);
+        card.appendChild(
+          tierElement
+        );
+
+        card.appendChild(
+          buyButton
+        );
+
       }
 
     });
@@ -61,6 +95,7 @@ function renderEvents(eventsToRender) {
     container.appendChild(card);
 
   });
+
 }
 
 renderEvents(events);
@@ -82,10 +117,9 @@ search.addEventListener(
       );
 
     renderEvents(filtered);
+
   }
 );
-const sortBtn =
-  document.getElementById("sortBtn");
 
 sortBtn.addEventListener(
   "click",
@@ -94,9 +128,12 @@ sortBtn.addEventListener(
     const sorted =
       [...events].sort(
         (a, b) =>
-          a.name.localeCompare(b.name)
+          a.name.localeCompare(
+            b.name
+          )
       );
 
     renderEvents(sorted);
+
   }
 );
